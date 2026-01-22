@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Invitation Form</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CORE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background: linear-gradient(to right, #24243e, #302b63, #0f0c29); 
+            background-size: 400% 400%; animation: gradientBG 15s ease infinite; 
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- BACKGROUND ORBS --- */
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); z-index: 0; opacity: 0.6; }
+        .orb-1 { width: 300px; height: 300px; background: #ff00cc; top: -50px; left: -50px; animation: float 6s ease-in-out infinite; }
+        .orb-2 { width: 400px; height: 400px; background: #3333ff; bottom: -100px; right: -50px; animation: float 8s ease-in-out infinite reverse; }
+
+        /* --- MAIN FORM CONTAINER --- */
+        .container {
+            position: relative; 
+            width: 100%; 
+            max-width: 450px; 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            border-radius: 20px; 
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); 
+            z-index: 1; 
+            animation: fadeIn 1s ease-out;
+            margin: 20px;
+        }
+
+        .container h2 { color: #fff; text-align: center; margin-bottom: 30px; font-weight: 600; letter-spacing: 1px; }
+
+        /* --- INPUT FIELDS --- */
+        .input-box { position: relative; margin-bottom: 30px; }
+        .input-box i { position: absolute; left: 0; top: 15px; color: #fff; font-size: 1.2rem; transition: 0.3s; }
+        
+        .input-box input, .input-box select {
+            width: 100%; padding: 10px 10px 10px 35px; background: transparent; border: none; outline: none;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3); color: #fff; font-size: 1rem; letter-spacing: 1px; transition: 0.5s;
+            border-radius: 0;
+        }
+
+        .input-box select { color: #fff; cursor: pointer; appearance: none; -webkit-appearance: none; }
+        .input-box select option { background: #302b63; color: #fff; }
+        
+        .input-box label {
+            position: absolute; left: 35px; top: 10px; color: rgba(255, 255, 255, 0.6);
+            pointer-events: none; transition: 0.5s; font-size: 1rem;
+        }
+
+        .input-box input:focus ~ label, .input-box input:valid ~ label, 
+        .input-box select:focus ~ label, .input-box select:valid ~ label {
+            top: -20px; left: 0; color: #03e9f4; font-size: 0.8rem;
+        }
+        .input-box input:focus, .input-box select:focus { border-bottom: 2px solid #03e9f4; }
+        .input-box input:focus ~ i, .input-box select:focus ~ i { color: #03e9f4; }
+
+        /* --- BUTTON --- */
+        button {
+            width: 100%; padding: 12px; background: #fff; color: #333; border: none; border-radius: 30px;
+            font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: 0.3s; box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            -webkit-tap-highlight-color: transparent;
+        }
+        button:hover { background: #03e9f4; color: #fff; box-shadow: 0 0 20px #03e9f4, 0 0 40px #03e9f4; transform: translateY(-2px); }
+        button:active { transform: translateY(1px); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 500px) {
+            .container { padding: 30px 20px; width: 90%; margin-top: 50px; margin-bottom: 50px; }
+            .orb-1 { width: 200px; height: 200px; top: -20px; left: -20px; }
+            .orb-2 { width: 250px; height: 250px; bottom: -50px; right: -20px; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="container">
+        <h2>Registration For Party</h2>
+        <form id="modernForm">
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="name" name="name" required autocomplete="off">
+                <label for="name">Full Name</label>
+            </div>
+            
+            <div class="input-box">
+                <i class="fa-solid fa-phone"></i>
+                <input type="tel" id="phone" name="phone" required autocomplete="off">
+                <label for="phone">Phone Number</label>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-layer-group"></i>
+                <select id="domain" name="domain" required>
+                    <option value="" hidden></option> 
+                    <option value="Volunteering">Volunteering</option>
+                    <option value="Graphic Design">Graphic Design</option>
+                    <option value="R&D">R&D</option>
+                    <option value="Drafting">Drafting</option>
+                    <option value="Video Editing">Video Editing</option>
+                </select>
+                <label for="domain">Select Domain</label>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <input type="text" id="course" name="course" required autocomplete="off">
+                <label for="course">Course</label>
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-calendar-days"></i>
+                <select id="year" name="year" required>
+                    <option value="" hidden></option> 
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="5th Year">5th Year</option>
+                </select>
+                <label for="year">Year of Study</label>
+            </div>
+
+            <button type="submit">Submit <i class="fa-solid fa-paper-plane" style="margin-left:8px;"></i></button>
+        </form>
+    </div>
+
+    <script>
+        // YOUR SCRIPT URL
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxBz9Q7C31Uhrsly8tZhynaYc_sGyM1vMVkAMhaBK32oSWdvfZXTgPdc8VuwGdtVI3sbw/exec';
+
+        const form = document.getElementById('modernForm');
+        const btn = document.querySelector('button');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            btn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
+            
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                // 1. DATA HAS BEEN SAVED TO EXCEL SHEET.
+
+                // 2. SHOW THE ALERT POP-UP
+                alert("You are not eligible for party");
+
+                // 3. CHANGE BUTTON TO RED MESSAGE
+                btn.innerHTML = 'Not Eligible <i class="fa-solid fa-circle-xmark"></i>';
+                btn.style.background = '#ff4757'; // Red color
+                btn.style.color = '#fff';
+                
+                // Reset form after 3 seconds
+                setTimeout(() => {
+                    btn.innerHTML = 'Submit <i class="fa-solid fa-paper-plane" style="margin-left:8px;"></i>';
+                    btn.style.background = '#fff';
+                    btn.style.color = '#333';
+                    form.reset();
+                }, 3000);
+            })
+            .catch(error => {
+                btn.innerHTML = 'Error!';
+                console.error('Error!', error.message);
+                alert("Error! Please check your connection.");
+            });
+        });
+    </script>
+</body>
+</html>
